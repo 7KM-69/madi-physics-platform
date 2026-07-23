@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/*
+  منصة الأستاذ خالد ماضي — Design tokens
+  Scholarly ink-on-cool-paper system. Warmth is carried by the Naskh display
+  type and the mono numerals, never by a cream background (the 2026 AI tell).
+  Brand accent: a deep teal-slate ("ink & blueprint"), distinct from navy,
+  AI-purple, and beige-brass.
+*/
+
+@theme {
+  /* Surfaces */
+  --color-paper: #f4f6f6;
+  --color-paper-sunk: #eaeeee;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbfcfc;
+
+  /* Ink */
+  --color-ink: #1b2a31;
+  --color-ink-2: #52646b;
+  --color-ink-3: #7d8d93;
+  --color-hairline: #dde3e3;
+  --color-hairline-strong: #c8d1d1;
+
+  /* Brand — deep teal-slate */
+  --color-brand: #1e5f63;
+  --color-brand-strong: #184e52;
+  --color-brand-tint: #e6efef;
+  --color-brand-ink: #123f42;
+
+  /* Semantic states (muted, editorial) */
+  --color-pending: #8a5a0a;
+  --color-pending-bg: #fbf1dc;
+  --color-approved: #1c5a46;
+  --color-approved-bg: #e4f0ea;
+  --color-rejected: #97362f;
+  --color-rejected-bg: #f8e7e4;
+  --color-locked: #4e6067;
+  --color-locked-bg: #e9eeee;
+
+  /* Type */
+  --font-display: var(--font-display), "Amiri", serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  /* Radius — one crisp system */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows — ultra-diffuse, tinted to ink */
+  --shadow-card: 0 1px 2px rgba(27, 42, 49, 0.04), 0 1px 1px rgba(27, 42, 49, 0.03);
+  --shadow-lift: 0 8px 28px rgba(27, 42, 49, 0.08), 0 2px 6px rgba(27, 42, 49, 0.04);
+  --shadow-pop: 0 18px 48px rgba(18, 63, 66, 0.16);
+
+  /* Z-scale */
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/*
+  Dark theme — the "ink & blueprint" system at night. Deep slate-teal surfaces,
+  the accent lifted so white button text (≥3:1) and accent-on-dark text (≥4.5:1)
+  both stay legible. Applied on an explicit data-theme, with a system fallback
+  for the no-JS case. Overriding the @theme custom properties re-colors every
+  Tailwind utility automatically.
+*/
+:root[data-theme="dark"] {
+  --color-paper: #0f1719;
+  --color-paper-sunk: #0a1012;
+  --color-surface: #152023;
+  --color-surface-2: #111a1c;
+
+  --color-ink: #e9eff0;
+  --color-ink-2: #aab8bb;
+  --color-ink-3: #86979a;
+  --color-hairline: #263539;
+  --color-hairline-strong: #37484d;
+
+  --color-brand: #34a0a3;
+  --color-brand-strong: #45b1b4;
+  --color-brand-tint: #16302f;
+  --color-brand-ink: #86d8d3;
+
+  --color-pending: #e0a94e;
+  --color-pending-bg: #2c2410;
+  --color-approved: #5cc39a;
+  --color-approved-bg: #102c22;
+  --color-rejected: #e58a80;
+  --color-rejected-bg: #2f1815;
+  --color-locked: #9fb0b4;
+  --color-locked-bg: #1a2427;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 8px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* No-JS / pre-hydration fallback: honor the OS unless the user forced light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper: #0f1719;
+    --color-paper-sunk: #0a1012;
+    --color-surface: #152023;
+    --color-surface-2: #111a1c;
+    --color-ink: #e9eff0;
+    --color-ink-2: #aab8bb;
+    --color-ink-3: #86979a;
+    --color-hairline: #263539;
+    --color-hairline-strong: #37484d;
+    --color-brand: #34a0a3;
+    --color-brand-strong: #45b1b4;
+    --color-brand-tint: #16302f;
+    --color-brand-ink: #86d8d3;
+    --color-pending: #e0a94e;
+    --color-pending-bg: #2c2410;
+    --color-approved: #5cc39a;
+    --color-approved-bg: #102c22;
+    --color-rejected: #e58a80;
+    --color-rejected-bg: #2f1815;
+    --color-locked: #9fb0b4;
+    --color-locked-bg: #1a2427;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 1px rgba(0, 0, 0, 0.3);
+    --shadow-lift: 0 8px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numerals & Latin/physics symbols default to the mono lab register */
+  .num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+    letter-spacing: 0;
+  }
+
+  /* Visible, consistent focus ring on every interactive element */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-3);
+    opacity: 1;
+  }
+
+  /* Thin editorial scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-hairline-strong) transparent;
+  }
+}
+
+@layer utilities {
+  /* Graph-paper backdrop — the physics/blueprint motif, whisper-faint */
+  .graph-paper {
+    background-image:
+      linear-gradient(to left, rgba(30, 95, 99, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 95, 99, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .graph-paper-fine {
+    background-image:
+      linear-gradient(to left, rgba(30, 95, 99, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 95, 99, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Physical-key micro-UI */
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--color-hairline-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    color: var(--color-ink-2);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Wrong-password nudge — a short horizontal shake, neutralized by the
+   reduced-motion block below (which forces a single 0.001ms iteration). */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(5px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+.animate-shake {
+  animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Hide the browser's built-in password reveal/clear controls (Edge/Windows),
+   so the app's own show/hide toggle is the single affordance and they can't
+   overlap or intercept its clicks. */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+/* Skeleton shimmer surface */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--color-paper-sunk) 30%,
+    #f4f7f7 50%,
+    var(--color-paper-sunk) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Dark-theme surface fixes for the two hard-coded light values above. */
+:root[data-theme="dark"] .skeleton {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-paper-sunk) 30%,
+    #1c282b 50%,
+    var(--color-paper-sunk) 70%
+  );
+}
+:root[data-theme="dark"] .graph-paper {
+  background-image:
+    linear-gradient(to left, rgba(120, 196, 198, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 196, 198, 0.06) 1px, transparent 1px);
+}
+:root[data-theme="dark"] .graph-paper-fine {
+  background-image:
+    linear-gradient(to left, rgba(120, 196, 198, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 196, 198, 0.05) 1px, transparent 1px);
+}
+
+/* Reduced motion — collapse everything to instant/static */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
